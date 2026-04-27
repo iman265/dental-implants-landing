@@ -1,0 +1,504 @@
+<link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap' rel='stylesheet'>
+<link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css'>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0a2540;--teal:#0d7a78;--teal-d:#085f5e;--teal-l:#e5f4f3;--gold:#d4a030;--gold-l:#fdf8ec;--g100:#f1f5f9;--g200:#e2e8f0;--g400:#94a3b8;--g600:#475569;--g800:#1e293b;--fh:'Playfair Display',serif;--fb:'Inter',sans-serif;--tr:.22s ease}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);color:#1a2332;background:#fff;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font-family:var(--fb);cursor:pointer;border:none;background:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.tc{text-align:center}
+.sec-lbl{font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.sec-title{font-family:var(--fh);font-size:clamp(1.55rem,2.8vw,2.35rem);color:var(--navy);line-height:1.2;margin-bottom:14px}
+.sec-sub{font-size:.97rem;color:var(--g600);max-width:560px;margin:0 auto}
+.divider{width:42px;height:4px;background:var(--teal);border-radius:2px;margin:0 auto 26px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:9px;font-weight:700;font-size:.9rem;border:2px solid transparent;transition:var(--tr);cursor:pointer;line-height:1;text-decoration:none}
+.btn-teal{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn-teal:hover{background:var(--teal-d);transform:translateY(-1px);box-shadow:0 6px 20px rgba(13,122,120,.32)}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:#b8892a;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.btn-lg{padding:16px 32px;font-size:.97rem}
+.btn-full{width:100%;justify-content:center}
+
+/* ANN BAR */
+.ann{background:var(--navy);color:#fff;text-align:center;padding:9px 16px;font-size:.8rem;font-weight:600}
+.ann em{color:var(--gold);font-style:normal}
+.ann a{color:#fff;text-decoration:underline;margin-left:10px}
+
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--g200);padding:11px 0;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-ico{width:40px;height:40px;background:var(--teal);border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;flex-shrink:0}
+.logo-nm{font-family:var(--fh);font-size:1rem;color:var(--navy);font-weight:700;line-height:1.2}
+.logo-tg{font-size:.62rem;color:var(--g400);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.hdr-nav{display:flex;align-items:center;gap:22px}
+.hdr-nav a{font-size:.84rem;font-weight:600;color:var(--g600);transition:color var(--tr)}
+.hdr-nav a:hover{color:var(--teal)}
+.hdr-right{display:flex;align-items:center;gap:12px}
+.hdr-phone{font-weight:700;color:var(--teal);font-size:.88rem;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.burger{display:none;font-size:1.25rem;color:var(--navy);padding:4px 6px;background:none;border:none;cursor:pointer}
+.mob-menu{display:none;flex-direction:column;background:#fff;border-bottom:2px solid var(--g200)}
+.mob-menu a{padding:13px 24px;font-weight:600;font-size:.9rem;color:var(--g800);border-bottom:1px solid var(--g100)}
+.mob-menu a:hover{background:var(--teal-l);color:var(--teal)}
+.mob-menu.open{display:flex}
+</style>
+<style>
+/* HERO */
+.hero{background:linear-gradient(135deg,#0a2540 0%,#0d3460 60%,#153d6b 100%);position:relative;overflow:hidden;min-height:calc(100vh - 108px);display:flex;align-items:center;padding:36px 0 32px}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1629909615957-be38d48fbbe4?w=1600&auto=format&fit=crop&q=50') center/cover no-repeat;opacity:.1}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,37,64,.94) 0%,rgba(10,37,64,.55) 100%)}
+.hero-grid{display:grid;grid-template-columns:1fr 408px;gap:40px;align-items:start;position:relative;z-index:1;width:100%}
+.hero-copy{color:#fff;padding-top:4px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);padding:5px 13px;border-radius:50px;margin-bottom:16px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.hero-title{font-family:var(--fh);font-size:clamp(1.8rem,3.2vw,2.7rem);line-height:1.1;margin-bottom:14px;color:#fff}
+.hero-title em{color:var(--gold);font-style:normal}
+.hero-desc{font-size:.93rem;color:rgba(255,255,255,.8);margin-bottom:20px;max-width:470px;line-height:1.75}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.hero-pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:6px 12px;border-radius:50px;font-size:.78rem;font-weight:600;color:#fff}
+.hero-pill i{color:var(--gold);font-size:.72rem}
+.hero-acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.hero-proof{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:20px;border-top:1px solid rgba(255,255,255,.11)}
+.proof-imgs{display:flex}
+.proof-av{width:32px;height:32px;border-radius:50%;border:2px solid #fff;overflow:hidden;background:var(--g200);margin-left:-8px;flex-shrink:0}
+.proof-av:first-child{margin-left:0}
+.proof-av img{width:100%;height:100%;object-fit:cover}
+.proof-txt{font-size:.77rem;color:rgba(255,255,255,.78)}
+.proof-stars{color:var(--gold);font-size:.84rem}
+
+/* SURVEY CARD */
+.survey-card{background:#fff;border-radius:18px;box-shadow:0 14px 52px rgba(0,0,0,.3);overflow:hidden}
+.sc-head{background:linear-gradient(135deg,var(--teal),var(--teal-d));padding:18px 22px;text-align:center}
+.sc-tag{display:inline-block;background:rgba(255,255,255,.18);color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 11px;border-radius:50px;margin-bottom:7px}
+.sc-title{color:#fff;font-size:1.02rem;font-weight:800;line-height:1.3}
+.sc-sub{color:rgba(255,255,255,.85);font-size:.78rem;margin-top:5px}
+.sc-val{color:var(--gold);font-weight:700;font-size:.82rem;margin-top:6px}
+.sc-body{padding:20px 22px}
+.prog-wrap{margin-bottom:16px}
+.prog-meta{display:flex;justify-content:space-between;font-size:.71rem;font-weight:600;color:var(--g600);margin-bottom:5px}
+.prog-bar{height:5px;background:var(--g200);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--teal);border-radius:3px;transition:width .4s ease}
+.s-step{display:none}
+.s-step.active{display:block}
+.s-q{font-size:.88rem;font-weight:700;color:var(--navy);margin-bottom:12px}
+.s-opts{display:flex;flex-direction:column;gap:8px}
+.s-opt{display:flex;align-items:center;gap:10px;padding:10px 13px;border:2px solid var(--g200);border-radius:9px;cursor:pointer;transition:var(--tr);background:#fff;font-size:.85rem;font-weight:600;color:var(--g800);text-align:left;width:100%}
+.s-opt:hover,.s-opt.sel{border-color:var(--teal);background:var(--teal-l);color:var(--teal)}
+.s-ico{width:32px;height:32px;border-radius:7px;background:var(--g100);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.s-opt:hover .s-ico,.s-opt.sel .s-ico{background:rgba(13,122,120,.13);color:var(--teal)}
+.s-nav{display:flex;gap:8px;margin-top:14px}
+.s-back{flex-shrink:0;padding:10px 14px;border-radius:8px;border:2px solid var(--g200);color:var(--g600);font-weight:600;font-size:.83rem;transition:var(--tr)}
+.s-back:hover{border-color:var(--g400)}
+.s-next{flex:1;padding:12px;border-radius:8px;background:var(--teal);color:#fff;font-weight:700;font-size:.88rem;border:2px solid var(--teal);transition:var(--tr)}
+.s-next:hover{background:var(--teal-d)}
+.s-field{margin-bottom:10px}
+.s-field label{display:block;font-size:.77rem;font-weight:700;color:var(--g600);margin-bottom:4px}
+.s-field input{width:100%;padding:10px 13px;border:2px solid var(--g200);border-radius:8px;font-size:.88rem;font-family:var(--fb);transition:var(--tr);outline:none}
+.s-field input:focus{border-color:var(--teal)}
+.s-success{text-align:center;padding:10px 0}
+.s-success i{font-size:2.5rem;color:var(--teal);margin-bottom:10px}
+.s-success h3{font-size:1rem;font-weight:800;color:var(--navy);margin-bottom:6px}
+.s-success p{font-size:.82rem;color:var(--g600)}
+</style>
+<style>
+/* TRUST STRIP */
+.trust-strip{background:var(--navy);padding:18px 0}
+.trust-inner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:28px}
+.trust-item{display:flex;align-items:center;gap:9px;color:#fff;font-size:.82rem;font-weight:600}
+.trust-item i{color:var(--gold);font-size:1rem}
+
+/* STATS */
+.stats{background:var(--teal-l);padding:52px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat-card{background:#fff;border-radius:14px;padding:28px 20px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.stat-num{font-family:var(--fh);font-size:2.2rem;color:var(--teal);font-weight:800;line-height:1;margin-bottom:6px}
+.stat-lbl{font-size:.82rem;font-weight:600;color:var(--g600)}
+
+/* DOCTOR */
+.doctor{padding:72px 0;background:#fff}
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.doc-img-wrap{position:relative}
+.doc-img{border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:var(--g100)}
+.doc-img img{width:100%;height:100%;object-fit:cover}
+.doc-badge{position:absolute;bottom:-16px;right:-16px;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 6px 24px rgba(0,0,0,.12);text-align:center;min-width:130px}
+.doc-badge .num{font-family:var(--fh);font-size:1.8rem;color:var(--teal);font-weight:800;line-height:1}
+.doc-badge .lbl{font-size:.72rem;color:var(--g600);font-weight:600}
+.doc-creds{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.cred-tag{background:var(--teal-l);color:var(--teal);font-size:.75rem;font-weight:700;padding:5px 12px;border-radius:50px;border:1px solid rgba(13,122,120,.2)}
+.doc-list{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.doc-li{display:flex;align-items:flex-start;gap:10px;font-size:.9rem;color:var(--g600)}
+.doc-li i{color:var(--teal);margin-top:3px;flex-shrink:0}
+
+/* BEFORE AFTER */
+.ba-section{padding:72px 0;background:var(--g100)}
+.ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.ba-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.ba-imgs{display:grid;grid-template-columns:1fr 1fr}
+.ba-side{position:relative}
+.ba-side img{width:100%;height:180px;object-fit:cover}
+.ba-label{position:absolute;top:8px;left:8px;background:var(--navy);color:#fff;font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:4px}
+.ba-label.after{background:var(--teal)}
+.ba-info{padding:14px 16px}
+.ba-info h4{font-size:.88rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+.ba-info p{font-size:.78rem;color:var(--g600)}
+
+/* FEATURES */
+.features{padding:72px 0;background:#fff}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.feat-card{padding:28px 24px;border-radius:14px;border:2px solid var(--g200);transition:var(--tr)}
+.feat-card:hover{border-color:var(--teal);box-shadow:0 4px 20px rgba(13,122,120,.1)}
+.feat-icon{width:48px;height:48px;border-radius:12px;background:var(--teal-l);display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:1.2rem;margin-bottom:16px}
+.feat-card h3{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:8px}
+.feat-card p{font-size:.86rem;color:var(--g600);line-height:1.65}
+
+/* PROCESS */
+.process{padding:72px 0;background:var(--teal-l)}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
+.proc-card{background:#fff;border-radius:14px;padding:24px 20px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.proc-num{width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:1rem;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.proc-card h4{font-size:.92rem;font-weight:700;color:var(--navy);margin-bottom:6px}
+.proc-card p{font-size:.8rem;color:var(--g600)}
+
+/* TESTIMONIALS */
+.testimonials{padding:72px 0;background:#fff}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.test-card{padding:24px;border-radius:14px;border:2px solid var(--g200);position:relative}
+.test-stars{color:var(--gold);font-size:.85rem;margin-bottom:10px}
+.test-text{font-size:.88rem;color:var(--g800);line-height:1.7;margin-bottom:16px;font-style:italic}
+.test-author{display:flex;align-items:center;gap:10px}
+.test-av{width:38px;height:38px;border-radius:50%;overflow:hidden;background:var(--g200);flex-shrink:0}
+.test-av img{width:100%;height:100%;object-fit:cover}
+.test-name{font-weight:700;font-size:.86rem;color:var(--navy)}
+.test-loc{font-size:.74rem;color:var(--g400)}
+.test-badge{position:absolute;top:16px;right:16px;background:var(--teal-l);color:var(--teal);font-size:.65rem;font-weight:700;padding:3px 9px;border-radius:50px}
+
+/* FAQ */
+.faq{padding:72px 0;background:var(--g100)}
+.faq-list{max-width:760px;margin:40px auto 0;display:flex;flex-direction:column;gap:10px}
+.faq-item{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;cursor:pointer;font-weight:700;font-size:.93rem;color:var(--navy);gap:12px}
+.faq-q i{color:var(--teal);flex-shrink:0;transition:transform var(--tr)}
+.faq-item.open .faq-q i{transform:rotate(180deg)}
+.faq-a{display:none;padding:0 22px 18px;font-size:.88rem;color:var(--g600);line-height:1.72}
+.faq-item.open .faq-a{display:block}
+
+/* BOTTOM CTA */
+.bottom-cta{padding:72px 0;background:linear-gradient(135deg,var(--navy) 0%,#0d3460 100%);position:relative;overflow:hidden}
+.bottom-cta::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1588776814546-1ffbb172fd7e?w=1200&auto=format&fit=crop&q=40') center/cover;opacity:.08}
+.cta-inner{position:relative;z-index:1;text-align:center;max-width:680px;margin:0 auto}
+.cta-inner .sec-title{color:#fff}
+.cta-inner .sec-sub{color:rgba(255,255,255,.78);margin:0 auto 30px}
+.cta-acts{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.cta-note{font-size:.78rem;color:rgba(255,255,255,.55);margin-top:14px}
+
+/* FOOTER */
+.footer{background:var(--g800);padding:36px 0 24px;color:rgba(255,255,255,.6)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:28px}
+.footer h4{color:#fff;font-size:.9rem;font-weight:700;margin-bottom:12px}
+.footer p,.footer a{font-size:.82rem;line-height:1.7;transition:color var(--tr)}
+.footer a:hover{color:#fff}
+.footer-links{display:flex;flex-direction:column;gap:6px}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.76rem}
+
+/* MOBILE CTA BAR */
+.mob-cta-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:998;background:#fff;border-top:2px solid var(--g200);padding:12px 16px;gap:10px;box-shadow:0 -4px 16px rgba(0,0,0,.12)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero-grid{grid-template-columns:1fr 380px;gap:28px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .feat-grid{grid-template-columns:repeat(2,1fr)}
+  .process-grid{grid-template-columns:repeat(2,1fr)}
+  .doc-grid{gap:36px}
+  .ba-grid{grid-template-columns:repeat(2,1fr)}
+  .test-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .hdr-nav,.hdr-right .btn{display:none}
+  .burger{display:block}
+  /* CRITICAL: on mobile survey goes on TOP, copy below */
+  .hero{min-height:auto;padding:20px 0 24px;align-items:flex-start}
+  .hero-grid{grid-template-columns:1fr;gap:20px}
+  .hero-grid .survey-card{order:-1}
+  .hero-grid .hero-copy{order:1}
+  .hero-title{font-size:1.55rem}
+  .hero-desc{font-size:.88rem;max-width:100%}
+  .hero-pills{display:none}
+  .hero-proof{display:none}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .doc-grid{grid-template-columns:1fr}
+  .doc-img-wrap{max-width:400px;margin:0 auto}
+  .ba-grid{grid-template-columns:1fr}
+  .feat-grid{grid-template-columns:1fr}
+  .process-grid{grid-template-columns:1fr 1fr}
+  .test-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .mob-cta-bar{display:flex}
+  .bottom-cta{padding-bottom:90px}
+  .trust-inner{gap:16px}
+  .trust-item span{display:none}
+}
+@media(max-width:480px){
+  .process-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class='ann'>🦷 <em>WE'VE PLACED OVER 5,000+ DENTAL IMPLANTS</em> — Limited Free Consult Spots This Month <a href='tel:+15551234567'>📞 Call Now</a></div>
+
+<!-- HEADER -->
+<header class='hdr'>
+  <div class='wrap hdr-in'>
+    <div class='logo'>
+      <div class='logo-ico'><i class='fa-solid fa-tooth'></i></div>
+      <div><div class='logo-nm'>[Clinic Name]</div><div class='logo-tg'>Dental Implant Specialists</div></div>
+    </div>
+    <nav class='hdr-nav'>
+      <a href='#about'>About</a>
+      <a href='#results'>Results</a>
+      <a href='#process'>Process</a>
+      <a href='#testimonials'>Reviews</a>
+      <a href='#faq'>FAQ</a>
+    </nav>
+    <div class='hdr-right'>
+      <a class='hdr-phone' href='tel:+15551234567'><i class='fa-solid fa-phone'></i> [(555) 123-4567]</a>
+      <a href='#survey' class='btn btn-teal'>Free Consult</a>
+    </div>
+    <button class='burger' onclick="document.querySelector('.mob-menu').classList.toggle('open')"><i class='fa-solid fa-bars'></i></button>
+  </div>
+  <nav class='mob-menu'>
+    <a href='#about'>About</a>
+    <a href='#results'>Results</a>
+    <a href='#process'>Process</a>
+    <a href='#testimonials'>Reviews</a>
+    <a href='#faq'>FAQ</a>
+    <a href='tel:+15551234567' style='color:#0d7a78;font-weight:800'>📞 [(555) 123-4567]</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class='hero' id='survey'>
+  <div class='hero-bg'></div>
+  <div class='hero-ov'></div>
+  <div class='wrap hero-grid'>
+
+    <!-- LEFT: COPY -->
+    <div class='hero-copy'>
+      <div class='hero-eyebrow'><i class='fa-solid fa-star'></i> #1 Rated Implant Center in [City]</div>
+      <h1 class='hero-title'>Get Your Smile Back.<br><em>Permanently.</em></h1>
+      <p class='hero-desc'>We've placed over <strong style='color:#fff'>5,000+ dental implants</strong> with a <strong style='color:#fff'>Lifetime Warranty</strong>. Same-day consultations. Zero hidden fees. Starting from <strong style='color:#d4a030'>$[2,577]</strong> per implant.</p>
+      <div class='hero-pills'>
+        <div class='hero-pill'><i class='fa-solid fa-check'></i> Lifetime Warranty</div>
+        <div class='hero-pill'><i class='fa-solid fa-check'></i> IV Sedation Included</div>
+        <div class='hero-pill'><i class='fa-solid fa-check'></i> Same-Day Teeth</div>
+        <div class='hero-pill'><i class='fa-solid fa-check'></i> Robotics-Guided</div>
+        <div class='hero-pill'><i class='fa-solid fa-check'></i> No Hidden Fees</div>
+      </div>
+      <div class='hero-acts'>
+        <a href='tel:+15551234567' class='btn btn-gold btn-lg'><i class='fa-solid fa-phone'></i> Call [(555) 123-4567]</a>
+        <a href='#survey' class='btn btn-ghost btn-lg'><i class='fa-solid fa-calendar'></i> Book Free Consult</a>
+      </div>
+      <div class='hero-proof'>
+        <div class='proof-imgs'>
+          <div class='proof-av'><img src='https://i.pravatar.cc/40?img=1' alt=''/></div>
+          <div class='proof-av'><img src='https://i.pravatar.cc/40?img=2' alt=''/></div>
+          <div class='proof-av'><img src='https://i.pravatar.cc/40?img=3' alt=''/></div>
+          <div class='proof-av'><img src='https://i.pravatar.cc/40?img=4' alt=''/></div>
+        </div>
+        <div>
+          <div class='proof-stars'>★★★★★</div>
+          <div class='proof-txt'>500+ five-star reviews — Google &amp; Yelp</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: SURVEY CARD -->
+    <div class='survey-card'>
+      <div class='sc-head'>
+        <div class='sc-tag'>Free Consultation</div>
+        <div class='sc-title'>Secure Your Free Consult<br>($600 Value)</div>
+        <div class='sc-sub'>Find out if you qualify in 30 seconds</div>
+        <div class='sc-val'>🔒 100% Confidential • No Obligation</div>
+      </div>
+      <div class='sc-body'>
+        <div class='prog-wrap'>
+          <div class='prog-meta'><span id='prog-lbl'>Step 1 of 4</span><span id='prog-pct'>25%</span></div>
+          <div class='prog-bar'><div class='prog-fill' id='prog-fill' style='width:25%'></div></div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class='s-step active' id='step1'>
+          <div class='s-q'>What best describes your current condition?</div>
+          <div class='s-opts'>
+            <button class='s-opt' onclick="selectOpt(this,'cond','all')">
+              <div class='s-ico'>😁</div> I have all of my teeth
+            </button>
+            <button class='s-opt' onclick="selectOpt(this,'cond','one')">
+              <div class='s-ico'>🦷</div> I'm missing one tooth
+            </button>
+            <button class='s-opt' onclick="selectOpt(this,'cond','multiple')">
+              <div class='s-ico'>😬</div> I'm missing multiple teeth
+            </button>
+            <button class='s-opt' onclick="selectOpt(this,'cond','all-missing')">
+              <div class='s-ico'>😕</div> I'm missing all of my teeth
+            </button>
+          </div>
+          <div class='s-nav'>
+            <button class='s-next' onclick='goStep(2)'>Next <i class='fa-solid fa-arrow-right'></i></button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class='s-step' id='step2'>
+          <div class='s-q'>Are you currently wearing dentures?</div>
+          <div class='s-opts'>
+            <button class='s-opt' onclick="selectOpt(this,'denture','yes')"><div class='s-ico'>✅</div> Yes, I wear dentures</button>
+            <button class='s-opt' onclick="selectOpt(this,'denture','no')"><div class='s-ico'>❌</div> No, I do not</button>
+            <button class='s-opt' onclick="selectOpt(this,'denture','partial')"><div class='s-ico'>🔷</div> I have a partial denture</button>
+          </div>
+          <div class='s-nav'>
+            <button class='s-back' onclick='goStep(1)'><i class='fa-solid fa-arrow-left'></i> Back</button>
+            <button class='s-next' onclick='goStep(3)'>Next <i class='fa-solid fa-arrow-right'></i></button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class='s-step' id='step3'>
+          <div class='s-q'>How soon are you looking to get treatment?</div>
+          <div class='s-opts'>
+            <button class='s-opt' onclick="selectOpt(this,'timing','asap')"><div class='s-ico'>⚡</div> As soon as possible</button>
+            <button class='s-opt' onclick="selectOpt(this,'timing','1-3')"><div class='s-ico'>📅</div> Within 1-3 months</button>
+            <button class='s-opt' onclick="selectOpt(this,'timing','research')"><div class='s-ico'>🔍</div> Just researching</button>
+          </div>
+          <div class='s-nav'>
+            <button class='s-back' onclick='goStep(2)'><i class='fa-solid fa-arrow-left'></i> Back</button>
+            <button class='s-next' onclick='goStep(4)'>Next <i class='fa-solid fa-arrow-right'></i></button>
+          </div>
+        </div>
+
+        <!-- Step 4: Contact -->
+        <div class='s-step' id='step4'>
+          <div class='s-q'>Where should we send your consult details?</div>
+          <div class='s-field'><label>Full Name</label><input type='text' placeholder='[Your Name]'/></div>
+          <div class='s-field'><label>Phone Number</label><input type='tel' placeholder='[(555) 000-0000]'/></div>
+          <div class='s-field'><label>Email Address</label><input type='email' placeholder='[your@email.com]'/></div>
+          <div class='s-nav'>
+            <button class='s-back' onclick='goStep(3)'><i class='fa-solid fa-arrow-left'></i> Back</button>
+            <button class='s-next btn-gold' onclick='submitForm()'>Get My Free Consult <i class='fa-solid fa-check'></i></button>
+          </div>
+        </div>
+
+        <!-- Success -->
+        <div class='s-step' id='step-done'>
+          <div class='s-success'>
+            <i class='fa-solid fa-circle-check'></i>
+            <h3>You're on the list!</h3>
+            <p>Our team will call you within <strong>15 minutes</strong> during office hours to schedule your free $600 consultation.</p>
+            <br/>
+            <a href='tel:+15551234567' class='btn btn-teal btn-full' style='margin-top:8px'><i class='fa-solid fa-phone'></i> Call Us Now</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class='trust-strip'>
+  <div class='wrap trust-inner'>
+    <div class='trust-item'><i class='fa-solid fa-shield-halved'></i><span>Lifetime Warranty</span></div>
+    <div class='trust-item'><i class='fa-solid fa-star'></i><span>500+ Five-Star Reviews</span></div>
+    <div class='trust-item'><i class='fa-solid fa-tooth'></i><span>5,000+ Implants Placed</span></div>
+    <div class='trust-item'><i class='fa-solid fa-robot'></i><span>Robotics-Guided [YOMI]</span></div>
+    <div class='trust-item'><i class='fa-solid fa-syringe'></i><span>IV Sedation Included</span></div>
+    <div class='trust-item'><i class='fa-solid fa-certificate'></i><span>[ABOI] Board Certified</span></div>
+  </div>
+</div>
+
+<!-- STATS -->
+<section class='stats'>
+  <div class='wrap'>
+    <div class='stats-grid'>
+      <div class='stat-card'><div class='stat-num'>5,000+</div><div class='stat-lbl'>Implants Successfully Placed</div></div>
+      <div class='stat-card'><div class='stat-num'>[$X]</div><div class='stat-lbl'>Starting Price Per Implant</div></div>
+      <div class='stat-card'><div class='stat-num'>500+</div><div class='stat-lbl'>Five-Star Reviews</div></div>
+      <div class='stat-card'><div class='stat-num'>1 Day</div><div class='stat-lbl'>Same-Day Smile Possible</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTOR -->
+<section class='doctor' id='about'>
+  <div class='wrap doc-grid'>
+    <div class='doc-img-wrap'>
+      <div class='doc-img'>
+        <img src='https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&auto=format&fit=crop&q=70' alt='[Dr. Name]'/>
+      </div>
+      <div class='doc-badge'>
+        <div class='num'>20+</div>
+        <div class='lbl'>Years of Experience</div>
+      </div>
+    </div>
+    <div>
+      <div class='sec-lbl'>Meet Your Doctor</div>
+      <h2 class='sec-title'>[Dr. First Last], [DDS/DMD]</h2>
+      <div class='doc-creds'>
+        <span class='cred-tag'>[ABOI] Board Certified</span>
+        <span class='cred-tag'>[Credential 2]</span>
+        <span class='cred-tag'>[Credential 3]</span>
+        <span class='cred-tag'>YOMI Robotic Certified</span>
+      </div>
+      <p style='font-size:.93rem;color:#475569;margin-bottom:18px;line-height:1.75'>[Dr. Name] has dedicated [X] years to restoring smiles through precision implant dentistry. With advanced training in oral surgery and a commitment to pain-free procedures, [he/she] has helped thousands of patients regain their confidence and quality of life.</p>
+      <div class='doc-list'>
+        <div class='doc-li'><i class='fa-solid fa-graduation-cap'></i>[University Name] School of Dentistry, [Year]</div>
+        <div class='doc-li'><i class='fa-solid fa-award'></i>Advanced Fellowship in Implant Dentistry</div>
+        <div class='doc-li'><i class='fa-solid fa-hospital'></i>Trained in IV Sedation and Oral Conscious Sedation</div>
+        <div class='doc-li'><i class='fa-solid fa-robot'></i>One of [X] providers in [State] using YOMI Robotic Guidance</div>
+      </div>
+      <a href='#survey' class='btn btn-teal btn-lg'><i class='fa-solid fa-calendar'></i> Schedule with [Dr. Name]</a>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE & AFTER -->
+<section class='ba-section' id='results'>
+  <div class='wrap tc'>
+    <div class='sec-lbl'>Real Patient Results</div>
+    <h2 class='sec-title'>Before &amp; After Transformations</h2>
+    <div class='divider'></div>
+    <p class='sec-sub'>Every smile is unique. These are real transformations from our clinic — results that changed lives.</p>
+  </div>
+  <div class='wrap ba-grid'>
+    <div class='ba-card'>
+      <div class='ba-imgs'>
+        <div class='ba-side'><img src='https://images.unsplash.com/photo-1588776813637-16ad72a6a7f8?w=300&auto=format&fit=crop&q=60' alt='Before'/><div class='ba-label'>Before</div></div>
+        <div class='ba-side'><img src='https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=300&auto=format&fit=crop&q=60' alt='After'/><div class='ba-label after'>After</div></div>
+      </div>
+      <div class='ba-info'><h4>Full Arch Restoration</h4><p>[Patient] was missing multiple teeth. Now smiling with permanent zirconia implants.</p></div>
+    </div>
+    <div class='ba-card'>
+      <div class='ba-imgs'>
+        <div class='ba-side'><img src='https://images.unsplash.com/photo-1588776813637-16ad72a6a7f8?w=300&auto=format&fit=crop&q=50' alt='Before'/><div class='ba-label'>Before</div></div>
+        <div class='ba-side'><img src='https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=300&auto=format&fit=crop&q=60' alt='After'/><div class='ba-label after'>After</div></div>
+      </div>
+      <div class='ba-info'><h4>Single Tooth Implant</h4><p>Natural-looking single crown, matched perfectly to surrounding teeth.</p></div>
+    </div>
+    <div class='ba-card'>
+      <div class='ba-imgs'>
+        <div class='ba-side'><img src='https://images.unsplash.com/photo-1588776813637-16ad72a6a7f8?w=300&auto=format&fit=crop&q=40' alt='Before'/><div class='ba-label'>Before</div></div>
+        <div class='ba-side'><img src='https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=300&auto=format&fit=crop&q=60' alt='After'/><div class='ba-label after'>After</div></div>
+      </div>
+      <div class='ba-info'><h4>All-on-4 Transformation</h4><p>From dentures to a full fixed smile in a single day using 4 implants.</p></div>
+    </div>
+  </div>
+</section>
